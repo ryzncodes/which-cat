@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "which-cat",
+  "main": "edge/index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist-edge", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "CatRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CatRoom"] }],
+  "ratelimits": [
+    { "name": "PHOTOS", "namespace_id": "6392413", "simple": { "limit": 600, "period": 60 } },
+    { "name": "ADMISSION", "namespace_id": "6392411", "simple": { "limit": 60, "period": 60 } },
+    { "name": "CREATE", "namespace_id": "6392412", "simple": { "limit": 16, "period": 60 } }
+  ],
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}
